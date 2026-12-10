@@ -10,6 +10,7 @@ export type ToolEntry = {
   name: string;
   description: string;
   href: string;
+  facebookHref?: string;
   githubHref?: string;
   actionLabel: string;
   status: ToolStatus;
@@ -63,7 +64,8 @@ export const tools: ToolEntry[] = [
     name: "Kubo",
     description:
       "Find a dorm you can trust near campus. Dorm owners get tools to list rooms and manage availability.",
-    href: "https://www.facebook.com/findkubo/",
+    href: "https://kubo.community",
+    facebookHref: "https://www.facebook.com/findkubo/",
     actionLabel: "Visit Kubo",
     status: "active",
     statusLabel: "Community partner",
