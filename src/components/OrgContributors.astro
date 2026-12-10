@@ -13,7 +13,7 @@ let loadError: string | null = null;
 try {
   contributors = await fetchOrgTopContributors(TOP_CONTRIBUTOR_COUNT);
 } catch {
-  loadError = "Could not load contributors from GitHub during the last build.";
+  loadError = "We couldn't load contributors from GitHub during the last build.";
 }
 ---
 
@@ -23,20 +23,23 @@ try {
       <div>
         <h2 id="contributors-heading" class="section-title">Top contributors</h2>
         <p class="section-subtitle">
-          Commit history across public <code>uplbtools</code> GitHub repositories.
-          Bots and automated accounts are filtered out.
+          These are commits across public uplbtools repositories on GitHub, with
+          bots filtered out.
         </p>
       </div>
-      <a
-        href="https://github.com/uplbtools"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="btn btn-secondary"
-        aria-label="View uplbtools organization on GitHub"
-      >
-        View org on GitHub
-        <OpensInNewTab />
-      </a>
+      <div class="contributors-actions">
+        <a href="/people" class="btn btn-primary">Meet the team</a>
+        <a
+          href="https://github.com/uplbtools"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-secondary"
+          aria-label="View uplbtools organization on GitHub"
+        >
+          View org on GitHub
+          <OpensInNewTab />
+        </a>
+      </div>
     </div>
 
     {
@@ -46,7 +49,7 @@ try {
         </p>
       ) : contributors.length === 0 ? (
         <p class="contributors-status" role="status">
-          No public contributors found yet. Check back after the next deploy.
+          We haven't found any public contributors yet. Check back after the next deploy.
         </p>
       ) : (
         <ul class="contributors-grid">
@@ -85,51 +88,59 @@ try {
         </ul>
       )
     }
+    <p class="contributors-press">
+      Writing about us? The <a href="/press">press kit</a> has logos, screenshots, boilerplate and credits.
+    </p>
   </div>
 </section>
 
 <style>
+  .contributors-actions {
+    display: flex;
+    gap: 0.625rem;
+    flex-wrap: wrap;
+  }
+
+  .contributors-press {
+    margin: 2rem 0 0;
+    font-size: 0.85rem;
+    color: var(--muted);
+  }
+
+  .contributors-press a {
+    color: var(--brand);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
   .contributors-section {
-    background: linear-gradient(
-      180deg,
-      var(--bg-page) 0%,
-      hsl(5, 20%, 94%) 100%
-    );
+    border-bottom: 1px solid var(--border);
   }
 
   .contributors-header {
     display: flex;
     align-items: flex-end;
     justify-content: space-between;
-    gap: 1.5rem;
-    margin-bottom: 1.75rem;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
     flex-wrap: wrap;
-  }
-
-  .contributors-header .section-title {
-    margin-top: 0;
-  }
-
-  .contributors-header code {
-    font-size: 0.9em;
-    color: var(--brand-maroon);
   }
 
   .contributors-status {
     margin: 0;
     font-size: 0.9375rem;
-    color: var(--text-muted);
+    color: var(--muted);
   }
 
   .contributors-status--error {
-    color: hsl(0, 55%, 36%);
+    color: hsl(0, 72%, 35%);
   }
 
   .contributors-grid {
     list-style: none;
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr));
-    gap: 0.85rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
     margin: 0;
     padding: 0;
   }
@@ -139,40 +150,57 @@ try {
     flex-direction: column;
     align-items: center;
     text-align: center;
-    padding: 1rem 0.75rem;
-    gap: 0.25rem;
-    min-height: 100%;
+    padding: 1rem 0.5rem;
+    gap: 0.2rem;
+    height: 100%;
   }
 
   .contributor-card:hover {
-    border-color: var(--border-accent);
+    border-color: var(--brand-line);
+    background: var(--brand-tint);
   }
 
   .contributor-card__avatar {
-    width: 4rem;
-    height: 4rem;
-    border-radius: 999px;
+    width: 3.5rem;
+    height: 3.5rem;
+    border-radius: var(--radius-pill);
     object-fit: cover;
-    border: 2px solid var(--border-subtle);
-    margin-bottom: 0.35rem;
+    border: 2px solid var(--bg-elevated);
+    /* Ring plus a soft drop, so the avatar sits on the card rather than
+       being punched into it. The tint also stands in while the image is
+       still lazy-loading, instead of an empty outline. */
+    box-shadow:
+      0 0 0 1px var(--border),
+      var(--shadow-sm);
+    background: var(--bg-page);
+    margin-bottom: 0.45rem;
   }
 
   .contributor-card__name {
     font-size: 0.875rem;
     font-weight: 700;
-    color: var(--text-ink);
+    color: var(--ink);
     line-height: 1.3;
+    overflow-wrap: anywhere;
   }
 
   .contributor-card__login {
     font-size: 0.75rem;
-    color: var(--text-muted);
+    color: var(--muted);
+    overflow-wrap: anywhere;
   }
 
   .contributor-card__commits {
     margin-top: 0.15rem;
     font-size: 0.75rem;
     font-weight: 600;
-    color: var(--brand-maroon);
+    color: var(--brand);
+    font-variant-numeric: tabular-nums;
+  }
+
+  @media (min-width: 480px) {
+    .contributors-grid {
+      grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr));
+    }
   }
 </style>
